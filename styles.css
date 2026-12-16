@@ -144,11 +144,11 @@ a:hover { color: var(--accent-hover); }
   object-fit: cover;
   object-position: center 40%; /* keeps the bridge and train in view */
 }
-.page-banner::before {           /* white wash over the painting: 60% white, so the painting shows at 40% */
+.page-banner::before {           /* white wash over the painting: 70% white, so the painting shows at 30% */
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.60);
+  background: rgba(255, 255, 255, 0.70);
   z-index: 1;
 }
 .page-banner > .site-header,
