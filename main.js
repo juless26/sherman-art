@@ -50,6 +50,9 @@
 
   if (grid && typeof PAINTINGS !== "undefined") {
     PAINTINGS.forEach((p, i) => {
+      // Each painting: the picture (click for a larger view), then title, size and price underneath
+      const fig = document.createElement("figure");
+      fig.className = "gallery-card";
       const btn = document.createElement("button");
       btn.className = "gallery-item";
       btn.setAttribute("aria-label", p.title + ", see larger");
@@ -59,7 +62,17 @@
       img.loading = i < 4 ? "eager" : "lazy";
       btn.appendChild(img);
       btn.addEventListener("click", () => openPainting(i));
-      grid.appendChild(btn);
+      const cap = document.createElement("figcaption");
+      cap.className = "gallery-caption";
+      const t = document.createElement("span");
+      t.className = "gallery-title";
+      t.textContent = p.title;
+      const m = document.createElement("span");
+      m.className = "gallery-meta";
+      m.textContent = [p.size, priceText(p)].filter(Boolean).join(" · ");
+      cap.append(t, m);
+      fig.append(btn, cap);
+      grid.appendChild(fig);
     });
   }
 

@@ -99,6 +99,16 @@ const PAINTINGS = [
     description: "A stone-carved human female face."
   },
   {
+    title: "Old Point Loma Lighthouse",
+    image: "paintings/old-point-loma.jpg",
+    size: '6" × 20"',
+    framed: '11" × 25" framed',
+    price: "$400",
+    status: "available",
+    etsy: "https://www.etsy.com/listing/714371406/old-point-loma-lighthouse-mark-sherman",
+    description: "The Old Point Loma Lighthouse at Cabrillo National Monument in San Diego."
+  },
+  {
     title: "Hands Holding Flowers Through Picasso",
     image: "paintings/picasso-hands.jpg",
     size: '23" × 27"',
