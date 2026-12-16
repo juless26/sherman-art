@@ -99,7 +99,7 @@ const PAINTINGS = [
   {
     title: "Pet portrait",
     image: "commissions/pet-huskies.jpg",
-    size: "",
+    size: '24" × 36"',
     framed: "",
     status: "commission",
     description: "A commissioned watercolor portrait of two huskies."
@@ -107,7 +107,7 @@ const PAINTINGS = [
   {
     title: "Pet portrait",
     image: "commissions/pet-bulldog.jpg",
-    size: "",
+    size: '16" × 24"',
     framed: "",
     status: "commission",
     description: "A commissioned watercolor portrait of a bulldog."
