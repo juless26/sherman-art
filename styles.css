@@ -142,13 +142,13 @@ a:hover { color: var(--accent-hover); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%; /* keeps the hummingbird in view */
+  object-position: center 40%; /* keeps the bridge and train in view */
 }
-.page-banner::before {           /* white wash over the painting, 66% like Sonya's */
+.page-banner::before {           /* white wash over the painting: 60% white, so the painting shows at 40% */
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(255, 255, 255, 0.66);
+  background: rgba(255, 255, 255, 0.60);
   z-index: 1;
 }
 .page-banner > .site-header,
