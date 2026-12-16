@@ -307,6 +307,7 @@ a:hover { color: var(--accent-hover); }
 }
 .teaching-photo { width: 100%; height: auto; }
 .teaching-text p { max-width: 58ch; }
+.teaching-contact { font-style: normal; font-size: 16px; line-height: 1.8; margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--line); }
 @media (max-width: 760px) { .teaching { grid-template-columns: 1fr; gap: 28px; } }
 
 /* ---- Contact ---- */
