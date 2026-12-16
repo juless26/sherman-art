@@ -31,7 +31,7 @@
   // ---- Works gallery and full-screen viewer ----
   const grid = document.getElementById("grid");
   const lb = document.getElementById("lightbox");
-  const priceText = p => (p.status === "sold" ? "Sold" : p.price || "");
+  const metaText = p => [p.size, p.status === "sold" ? "Sold" : ""].filter(Boolean).join(" · ");
   let shown = 0;
 
   function openPainting(i) {
@@ -41,16 +41,14 @@
     img.src = IMG_DIR + p.image;
     img.alt = p.title + ", watercolor by Mark Sherman";
     document.getElementById("lb-title").textContent = p.title;
-    document.getElementById("lb-meta").textContent = [p.size, priceText(p)].filter(Boolean).join(" · ");
-    const buy = document.getElementById("lb-buy");
-    buy.href = p.etsy || "#";
-    buy.hidden = p.status === "sold" || !p.etsy;
+    document.getElementById("lb-meta").textContent = metaText(p);
     if (!lb.open) lb.showModal();
   }
 
   if (grid && typeof PAINTINGS !== "undefined") {
     PAINTINGS.forEach((p, i) => {
-      // Each painting: the picture (click for a larger view), then title, size and price underneath
+      // Each painting: the picture (click for a larger view), then title and size underneath.
+      // Rows line up like a gallery wall: each picture gets width in proportion to its shape.
       const fig = document.createElement("figure");
       fig.className = "gallery-card";
       const btn = document.createElement("button");
@@ -59,7 +57,8 @@
       const img = document.createElement("img");
       img.src = IMG_DIR + p.image;
       img.alt = p.title + ", watercolor by Mark Sherman";
-      img.loading = i < 4 ? "eager" : "lazy";
+      const setShape = () => img.naturalWidth && fig.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(3));
+      img.addEventListener("load", setShape);
       btn.appendChild(img);
       btn.addEventListener("click", () => openPainting(i));
       const cap = document.createElement("figcaption");
@@ -69,10 +68,11 @@
       t.textContent = p.title;
       const m = document.createElement("span");
       m.className = "gallery-meta";
-      m.textContent = [p.size, priceText(p)].filter(Boolean).join(" · ");
+      m.textContent = metaText(p);
       cap.append(t, m);
       fig.append(btn, cap);
       grid.appendChild(fig);
+      setShape();
     });
   }
 
