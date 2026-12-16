@@ -212,35 +212,45 @@ a:hover { color: var(--accent-hover); }
 }
 
 /* ---- Commissions ---- */
-.commission-samples {
-  display: grid;
-  grid-template-columns: 1.82fr 1fr; /* matches the two images' shapes so their heights line up */
-  gap: 32px;
-  margin: 28px 0 8px;
-  align-items: end;
+.commission-quote {
+  max-width: 40ch;
+  margin: clamp(24px, 4vw, 48px) auto clamp(40px, 5vw, 64px);
+  font-style: italic;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
 }
-.commission-samples figure { margin: 0; }
-.commission-samples img { width: 100%; height: auto; }
-.commission-samples figcaption { font-style: italic; font-size: 15px; color: var(--muted); margin-top: 16px; }
-@media (max-width: 640px) { .commission-samples { grid-template-columns: 1fr; } }
-
-.commission-list {
+.commission-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 40px 48px;
-  margin: 28px 0 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(40px, 5vw, 64px) clamp(28px, 4vw, 56px);
 }
-.commission h3 {
+.commission-card img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  background: var(--paper);
+}
+.commission-card h3 {
   font-family: var(--display);
   font-weight: 500;
-  font-size: 16px;
-  letter-spacing: 0.08em;
-  margin: 0 0 8px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 20px 0 8px;
 }
-.commission p { margin: 0 0 10px; font-size: 16.5px; }
-.pricing { margin: 0 0 32px; max-width: 62ch; font-size: 16.5px; font-variant-numeric: tabular-nums; }
+.commission-card p { margin: 0; font-size: 16.5px; max-width: 52ch; }
+.commission-cta {
+  margin-top: clamp(48px, 6vw, 80px);
+  padding: clamp(28px, 4vw, 44px) var(--gutter);
+  background: var(--paper);
+  text-align: center;
+}
+.pricing { margin: 0 0 20px; font-size: 18px; }
+@media (max-width: 680px) { .commission-grid { grid-template-columns: 1fr; } }
 
 .button {
   display: inline-block;
