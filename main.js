@@ -9,7 +9,7 @@
     const caption = document.getElementById("hero-caption");
     SLIDESHOW.forEach((s, i) => {
       const img = document.createElement("img");
-      img.src = IMG_DIR + "commissions/" + s.image;
+      img.src = IMG_DIR + s.image;
       img.alt = (s.caption || "Painting") + " by Mark Sherman";
       img.className = "hero-slide" + (i === 0 ? " is-active" : "");
       img.loading = i === 0 ? "eager" : "lazy";

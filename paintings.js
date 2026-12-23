@@ -86,15 +86,6 @@ const PAINTINGS = [
   {
     title: "",
     category: "portraits",
-    image: "works/portraits-08.jpg",
-    thumb: "works/small/portraits-08.jpg",
-    size: "",
-    shape: 0.695,
-    alt: "Barber at work in his shop"
-  },
-  {
-    title: "",
-    category: "portraits",
     image: "works/portraits-09.jpg",
     thumb: "works/small/portraits-09.jpg",
     size: "",
@@ -720,13 +711,16 @@ const PAINTINGS = [
 /*
   THE SLIDESHOW AT THE TOP OF THE PAGE
   ------------------------------------
-  Shows photos from images/commissions/. To add one, put the photo in that folder
-  and add a line below. The caption appears under the slide; leave it "" for none.
+  Shows these photos in this order. To add one, put the photo in a folder inside images/
+  and add a line below with the folder and file name. The caption appears under the slide; leave it "" for none.
 */
 const SLIDESHOW = [
-  { image: "pet-huskies.jpg",   caption: "Pet portrait" },
-  { image: "pet-bulldog.jpg",   caption: "Pet portrait" },
-  { image: "tipping-point.jpg", caption: "Tipping Point" }
+  { image: "commissions/pet-huskies.jpg",             caption: "Pet portrait" },
+  { image: "commissions/pet-bulldog.jpg",             caption: "Pet portrait" },
+  { image: "for-sale/morris-island-sc.jpg",           caption: "Morris Island, SC" },
+  { image: "works/portraits-02.jpg",                  caption: "Portrait" },
+  { image: "for-sale/oxpecker-what-oxpecker.jpg",     caption: "Oxpecker? What Oxpecker?" },
+  { image: "commissions/tipping-point.jpg",           caption: "Tipping Point" }
 ];
 
 /*
