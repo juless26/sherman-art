@@ -712,15 +712,15 @@ const PAINTINGS = [
   THE SLIDESHOW AT THE TOP OF THE PAGE
   ------------------------------------
   Shows these photos in this order. To add one, put the photo in a folder inside images/
-  and add a line below with the folder and file name. The caption appears under the slide; leave it "" for none.
+  and add a line below with the folder and file name. alt names the picture for people who
+  use a screen reader; it does not show on the page.
 */
 const SLIDESHOW = [
-  { image: "commissions/pet-huskies.jpg",             caption: "Pet portrait" },
-  { image: "commissions/pet-bulldog.jpg",             caption: "Pet portrait" },
-  { image: "for-sale/morris-island-sc.jpg",           caption: "Morris Island, SC" },
-  { image: "works/portraits-02.jpg",                  caption: "Portrait" },
-  { image: "for-sale/oxpecker-what-oxpecker.jpg",     caption: "Oxpecker? What Oxpecker?" },
-  { image: "commissions/tipping-point.jpg",           caption: "Tipping Point" }
+  { image: "commissions/pet-huskies.jpg",             alt: "Pet portrait" },
+  { image: "commissions/pet-bulldog.jpg",             alt: "Pet portrait" },
+  { image: "for-sale/morris-island-sc.jpg",           alt: "Morris Island, SC" },
+  { image: "works/portraits-02.jpg",                  alt: "Portrait" },
+  { image: "commissions/tipping-point.jpg",           alt: "Tipping Point" }
 ];
 
 /*

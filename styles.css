@@ -132,14 +132,6 @@ a:hover { color: var(--accent-hover); }
 }
 .hero-slide.is-active { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .hero-slide { transition: none; } }
-.hero-caption {
-  text-align: center;
-  font-style: italic;
-  color: var(--muted);
-  font-size: 15px;
-  margin: 22px 0 0;
-  min-height: 1.6em;
-}
 
 /* ---- Sections ---- */
 .section.page { padding-block: 40px 0; }
@@ -469,7 +461,6 @@ a:hover { color: var(--accent-hover); }
   .nav-menu { left: 0; right: 0; }
   /* Home slideshow: a square frame so wide and tall paintings both fill the phone screen */
   .hero-frame { height: auto; min-height: 0; aspect-ratio: 1 / 1; }
-  .hero-caption { margin-top: 12px; }
   .contact-info a { display: inline-block; padding-block: 8px; }
   .section.page { padding-block: 24px 0; }
 }
