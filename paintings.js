@@ -163,7 +163,7 @@ const FOR_SALE = [
     category: "wildlife",
     image: "for-sale/tipping-point.jpg",
     thumb: "for-sale/small/tipping-point.jpg",
-    size: '22.5" × 30", deckle edge',
+    size: '22" × 30", deckle edge',
     shape: 1.404,
     status: "available"
   },
@@ -442,7 +442,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/assateague-va.jpg",
     thumb: "for-sale/small/assateague-va.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.349,
     status: "available"
   },
@@ -451,7 +451,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/barnegat-nj.jpg",
     thumb: "for-sale/small/barnegat-nj.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.361,
     status: "available"
   },
@@ -460,7 +460,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/cape-florida-fl.jpg",
     thumb: "for-sale/small/cape-florida-fl.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.341,
     status: "available"
   },
@@ -469,7 +469,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/east-brother-ca.jpg",
     thumb: "for-sale/small/east-brother-ca.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.355,
     status: "available"
   },
@@ -478,7 +478,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/fire-island-ny.jpg",
     thumb: "for-sale/small/fire-island-ny.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.345,
     status: "available"
   },
@@ -487,7 +487,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/jeffery-hook-ny.jpg",
     thumb: "for-sale/small/jeffery-hook-ny.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.354,
     status: "available"
   },
@@ -496,7 +496,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/key-west-fl.jpg",
     thumb: "for-sale/small/key-west-fl.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.331,
     status: "available"
   },
@@ -505,7 +505,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/morris-island-sc.jpg",
     thumb: "for-sale/small/morris-island-sc.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.347,
     status: "available"
   },
@@ -514,7 +514,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/point-pinos-ca.jpg",
     thumb: "for-sale/small/point-pinos-ca.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.313,
     status: "available"
   },
@@ -523,7 +523,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/sanibel-island-fl.jpg",
     thumb: "for-sale/small/sanibel-island-fl.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.334,
     status: "available"
   },
@@ -532,7 +532,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/whitefish-point-mi.jpg",
     thumb: "for-sale/small/whitefish-point-mi.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.346,
     status: "available"
   },
@@ -541,7 +541,7 @@ const FOR_SALE = [
     category: "lighthouses",
     image: "for-sale/yaquina-bay-or.jpg",
     thumb: "for-sale/small/yaquina-bay-or.jpg",
-    size: '20.5" × 30"',
+    size: '22" × 30"',
     shape: 1.349,
     status: "available"
   }
