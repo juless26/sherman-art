@@ -36,7 +36,7 @@
   const allPaintings = !grid ? [] : grid.dataset.list === "for-sale" ? FOR_SALE : PAINTINGS;
   const category = new URLSearchParams(location.search).get("category");
   const inMenu = category && CATEGORIES[category];
-  const list = inMenu ? allPaintings.filter(p => p.category === category) : allPaintings;
+  const list = inMenu ? allPaintings.filter(p => p.category.split(" ").includes(category)) : allPaintings;
   const altText = p => (p.alt || p.title) + ", watercolor by Mark Sherman";
   let shown = 0;
 

@@ -9,7 +9,8 @@
   To mark a painting sold: change status to "sold". To hide it: delete its block.
   Sizes are image size (width × height, in inches), then the framed outside size.
 */
-/* The pull-down menu categories. A painting's "category" must match one of the short names on the left. */
+/* The pull-down menu categories. A painting's "category" must match one of the short names on the left.
+   To show a painting in two categories, put a space between them: "architecture lighthouses". */
 const CATEGORIES = {
   "portraits": "Portraits",
   "petraits": "Petraits",
@@ -17,6 +18,7 @@ const CATEGORIES = {
   "lighthouses": "Lighthouses",
   "botanical": "Botanical",
   "land-and-sea-scape": "Land and Sea Scape",
+  "architecture": "Architecture",
 };
 
 const PAINTINGS = [
@@ -411,7 +413,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "lighthouses",
+    category: "architecture lighthouses",
     image: "works/lighthouses-01.jpg",
     thumb: "works/small/lighthouses-01.jpg",
     size: "",
@@ -600,7 +602,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-15.jpg",
     thumb: "works/small/land-and-sea-scape-15.jpg",
     size: "",
@@ -609,7 +611,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-16.jpg",
     thumb: "works/small/land-and-sea-scape-16.jpg",
     size: "",
@@ -618,7 +620,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-17.jpg",
     thumb: "works/small/land-and-sea-scape-17.jpg",
     size: "",
@@ -627,7 +629,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-18.jpg",
     thumb: "works/small/land-and-sea-scape-18.jpg",
     size: "",
@@ -636,7 +638,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-19.jpg",
     thumb: "works/small/land-and-sea-scape-19.jpg",
     size: "",
@@ -645,7 +647,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-20.jpg",
     thumb: "works/small/land-and-sea-scape-20.jpg",
     size: "",
@@ -654,7 +656,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-21.jpg",
     thumb: "works/small/land-and-sea-scape-21.jpg",
     size: "",
@@ -663,7 +665,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-22.jpg",
     thumb: "works/small/land-and-sea-scape-22.jpg",
     size: "",
@@ -672,7 +674,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-23.jpg",
     thumb: "works/small/land-and-sea-scape-23.jpg",
     size: "",
@@ -681,7 +683,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-24.jpg",
     thumb: "works/small/land-and-sea-scape-24.jpg",
     size: "",
@@ -690,7 +692,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-25.jpg",
     thumb: "works/small/land-and-sea-scape-25.jpg",
     size: "",
@@ -699,7 +701,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "works/land-and-sea-scape-26.jpg",
     thumb: "works/small/land-and-sea-scape-26.jpg",
     size: "",
@@ -718,7 +720,7 @@ const PAINTINGS = [
 const SLIDESHOW = [
   { image: "commissions/pet-huskies.jpg",             alt: "Pet portrait" },
   { image: "commissions/pet-bulldog.jpg",             alt: "Pet portrait" },
-  { image: "for-sale/morris-island-sc.jpg",           alt: "Morris Island, SC" },
+  { image: "for-sale/point-pinos-ca.jpg",            alt: "Point Pinos, CA" },
   { image: "works/portraits-02.jpg",                  alt: "Portrait" },
   { image: "commissions/tipping-point.jpg",           alt: "Tipping Point" }
 ];
@@ -788,7 +790,7 @@ const FOR_SALE = [
   },
   {
     title: "Classic Del Mar",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "for-sale/classic-del-mar.jpg",
     thumb: "for-sale/small/classic-del-mar.jpg",
     size: '7.5" × 30", deckle edge',
@@ -941,7 +943,7 @@ const FOR_SALE = [
   },
   {
     title: "San Miguel D'Allende",
-    category: "land-and-sea-scape",
+    category: "architecture",
     image: "for-sale/san-miguel-dallende.jpg",
     thumb: "for-sale/small/san-miguel-dallende.jpg",
     size: '5" × 7"',
