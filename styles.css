@@ -376,7 +376,8 @@ a:hover { color: var(--accent-hover); }
 }
 /* The columns hug the painting, so the arrows sit at its sides and the X at its top right corner */
 .viewer[open] {
-  --side: 52px;
+  --side: 76px;  /* room for an arrow on each side */
+  --space: 24px; /* gap between the painting and the arrows */
   display: grid;
   grid-template-columns: var(--side) auto var(--side);
   justify-content: center;
@@ -388,8 +389,8 @@ a:hover { color: var(--accent-hover); }
   grid-column: 2;
   grid-row: 2;
   max-width: calc(100vw - 2 * var(--side));
-  max-height: calc(100vh - 140px);
-  max-height: calc(100dvh - 140px);
+  max-height: calc(100vh - 150px);
+  max-height: calc(100dvh - 150px);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -416,14 +417,15 @@ a:hover { color: var(--accent-hover); }
   cursor: pointer;
   line-height: 1;
 }
-.viewer-close { grid-column: 2; grid-row: 1; justify-self: end; margin-right: -10px; font-size: 36px; padding: 4px 10px; }
+.viewer-close { grid-column: 2 / -1; grid-row: 1; justify-self: end; margin: 0 calc(var(--side) - var(--space) - 40px) 8px 0; font-size: 36px; padding: 4px 10px; } /* lines up above the right arrow */
 .viewer-arrow { font-size: 48px; padding: 12px; color: var(--muted); }
 .viewer-arrow:hover, .viewer-close:hover { color: var(--accent); }
 .viewer-arrow { grid-row: 2; align-self: center; }
-.viewer-prev { grid-column: 1; justify-self: end; }
-.viewer-next { grid-column: 3; justify-self: start; }
+.viewer-prev { grid-column: 1; justify-self: end; margin-right: var(--space); }
+.viewer-next { grid-column: 3; justify-self: start; margin-left: var(--space); }
 @media (max-width: 640px) {
-  .viewer[open] { --side: 36px; }
+  .viewer[open] { --side: 38px; --space: 14px; }
+  .viewer-close { margin-right: 0; }
   .viewer-arrow { font-size: 36px; padding: 4px; }
 }
 
