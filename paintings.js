@@ -4,6 +4,8 @@
   To add a painting: copy one block from { to }, paste it, and change the details.
   Put the photo in images/paintings/ (or images/commissions/) and write the folder and file name in "image",
   for example "paintings/sunset.jpg". Leave size as "" to leave it off. Prices are not shown on the site; visitors contact Mark.
+  A painting that is on the Works For Sale list should not be listed here too.
+  title and size can be "" when unknown. alt describes the picture for people who use a screen reader; it does not show on the page.
   To mark a painting sold: change status to "sold". To hide it: delete its block.
   Sizes are image size (width × height, in inches), then the framed outside size.
 */
@@ -19,103 +21,265 @@ const CATEGORIES = {
 
 const PAINTINGS = [
   {
-    title: "Tipping Point",
-    category: "wildlife",
-    image: "commissions/tipping-point.jpg",
-    size: '22" × 30"',
-    framed: '34" × 43" framed',
-    status: "available",
-    description: "The realistic painting depicts the caring behavior of a mother wolf with her two pups, all situated on the edge of a rocky precipice. This painting won second place for watercolor at the Del Mar Fair."
-  },
-  {
-    title: "White Night",
-    category: "wildlife",
-    image: "paintings/white-night.jpg",
-    size: '14" × 18"',
-    framed: '26" × 29" framed',
-    status: "available",
-    description: "White tiger head against a black background."
-  },
-  {
-    title: "When Birds Meet",
-    category: "wildlife",
-    image: "paintings/when-birds-meet.jpg",
-    size: '11" × 14"',
-    framed: '20" × 24" framed',
-    status: "available",
-    description: "Hummingbird meeting up with Bird of Paradise."
-  },
-  {
-    title: "Next Stop Del Mar",
-    category: "land-and-sea-scape",
-    image: "paintings/next-stop-del-mar.jpg",
-    size: '7.5" × 11.5"',
-    framed: "Wood frame with rounded corners",
-    status: "available",
-    description: "The old Santa Fe railroad crossing under the iconic Del Mar Bridge, heading northbound on its run from San Diego to Los Angeles, with Torrey Pines State Park and, in the distance, Mount Soledad and La Jolla village."
-  },
-  {
-    title: "Oxpecker? What Oxpecker?",
-    category: "wildlife",
-    image: "paintings/oxpecker.jpg",
-    size: '15" × 18"',
-    framed: '25" × 30" framed',
-    status: "available",
-    description: "A kudu who has no idea there is an oxpecker bird on its horn."
-  },
-  {
-    title: "Have We Met?",
-    category: "wildlife",
-    image: "paintings/have-we-met.jpg",
-    size: '7" × 10"',
-    framed: '14" × 17" framed',
-    status: "available",
-    description: "A lilac-breasted roller mistaking a cluster of leaves for another of its kind."
-  },
-  {
-    title: "Justify 3X",
-    category: "wildlife",
-    image: "paintings/justify-3x.jpg",
-    size: '14" × 18"',
-    framed: '21" × 25" framed',
-    status: "available",
-    description: "Triple Crown winner Justify."
-  },
-  {
-    title: "Nyquist's Quest",
-    category: "wildlife",
-    image: "paintings/nyquists-quest.jpg",
-    size: '14" × 18"',
-    framed: '21" × 25" framed',
-    status: "available",
-    description: "Nyquist was undefeated when he went on to win the Kentucky Derby in 2016. The painting depicts Nyquist later losing to Exaggerator in the Preakness."
-  },
-  {
-    title: "A Very Still Life",
+    title: "",
     category: "portraits",
-    image: "paintings/a-very-still-life.jpg",
-    size: '14" × 18"',
-    framed: '24" × 28" framed',
-    status: "available",
-    description: "A stone-carved human female face."
+    image: "works/portraits-01.jpg",
+    thumb: "works/small/portraits-01.jpg",
+    size: "",
+    shape: 1.307,
+    alt: "Two young brothers laughing together"
   },
   {
-    title: "Old Point Loma Lighthouse",
-    category: "lighthouses",
-    image: "paintings/old-point-loma.jpg",
-    size: '6" × 20"',
-    framed: '11" × 25" framed',
-    status: "available",
-    description: "The Old Point Loma Lighthouse at Cabrillo National Monument in San Diego."
-  },
-  {
-    title: "Hands Holding Flowers Through Picasso",
+    title: "",
     category: "portraits",
-    image: "paintings/picasso-hands.jpg",
-    size: '23" × 27"',
-    framed: "",
-    status: "available",
-    description: "A portrait of Picasso in which a take-off of his famous 'Hands Holding Flowers' painting shows through the stripes of his shirt."
+    image: "works/portraits-02.jpg",
+    thumb: "works/small/portraits-02.jpg",
+    size: "",
+    shape: 0.702,
+    alt: "Smiling child in a white sun hat"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-03.jpg",
+    thumb: "works/small/portraits-03.jpg",
+    size: "",
+    shape: 1.293,
+    alt: "Rescue crew working around a wrecked truck among rocks"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-04.jpg",
+    thumb: "works/small/portraits-04.jpg",
+    size: "",
+    shape: 1.266,
+    alt: "Three smiling brothers in blue shirts"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-05.jpg",
+    thumb: "works/small/portraits-05.jpg",
+    size: "",
+    shape: 1.211,
+    alt: "Two brothers hugging"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-06.jpg",
+    thumb: "works/small/portraits-06.jpg",
+    size: "",
+    shape: 0.686,
+    alt: "Girl leaning on a tree branch"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-07.jpg",
+    thumb: "works/small/portraits-07.jpg",
+    size: "",
+    shape: 1.392,
+    alt: "Girl and boy smiling at each other"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-08.jpg",
+    thumb: "works/small/portraits-08.jpg",
+    size: "",
+    shape: 0.695,
+    alt: "Barber at work in his shop"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-09.jpg",
+    thumb: "works/small/portraits-09.jpg",
+    size: "",
+    shape: 1.275,
+    alt: "Two boys with their black dog"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-10.jpg",
+    thumb: "works/small/portraits-10.jpg",
+    size: "",
+    shape: 0.720,
+    alt: "Baby wearing a pink bow"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-11.jpg",
+    thumb: "works/small/portraits-11.jpg",
+    size: "",
+    shape: 1.251,
+    alt: "Boy hugging a golden Labrador"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-12.jpg",
+    thumb: "works/small/portraits-12.jpg",
+    size: "",
+    shape: 0.776,
+    alt: "Young rider with a white horse"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-13.jpg",
+    thumb: "works/small/portraits-13.jpg",
+    size: "",
+    shape: 0.730,
+    alt: "Laughing baby in green pajamas"
+  },
+  {
+    title: "",
+    category: "portraits",
+    image: "works/portraits-14.jpg",
+    thumb: "works/small/portraits-14.jpg",
+    size: "",
+    shape: 0.775,
+    alt: "Girl on a swing in a denim jacket"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-01.jpg",
+    thumb: "works/small/petraits-01.jpg",
+    size: "",
+    shape: 0.760,
+    alt: "Dark long-haired dog in profile"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-02.jpg",
+    thumb: "works/small/petraits-02.jpg",
+    size: "",
+    shape: 0.806,
+    alt: "Tabby cat beside a wicker basket"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-03.jpg",
+    thumb: "works/small/petraits-03.jpg",
+    size: "",
+    shape: 1.350,
+    alt: "Three Australian shepherds"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-04.jpg",
+    thumb: "works/small/petraits-04.jpg",
+    size: "",
+    shape: 1.381,
+    alt: "Black and white cat beside an orange and white cat"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-05.jpg",
+    thumb: "works/small/petraits-05.jpg",
+    size: "",
+    shape: 1.372,
+    alt: "Long-haired cat lying on a wood floor"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-06.jpg",
+    thumb: "works/small/petraits-06.jpg",
+    size: "",
+    shape: 0.726,
+    alt: "Mastiff against a blue sky"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-07.jpg",
+    thumb: "works/small/petraits-07.jpg",
+    size: "",
+    shape: 1.333,
+    alt: "Three Westies and a white poodle"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-08.jpg",
+    thumb: "works/small/petraits-08.jpg",
+    size: "",
+    shape: 0.744,
+    alt: "Smiling husky with blue eyes"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-09.jpg",
+    thumb: "works/small/petraits-09.jpg",
+    size: "",
+    shape: 0.780,
+    alt: "Small long-eared black dog"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-10.jpg",
+    thumb: "works/small/petraits-10.jpg",
+    size: "",
+    shape: 1.337,
+    alt: "Four dogs on a sofa"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-11.jpg",
+    thumb: "works/small/petraits-11.jpg",
+    size: "",
+    shape: 0.767,
+    alt: "Two tabby cats"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-12.jpg",
+    thumb: "works/small/petraits-12.jpg",
+    size: "",
+    shape: 1.162,
+    alt: "Black and white cat with one paw over the mat"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-13.jpg",
+    thumb: "works/small/petraits-13.jpg",
+    size: "",
+    shape: 1.266,
+    alt: "Two dogs on the beach"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-14.jpg",
+    thumb: "works/small/petraits-14.jpg",
+    size: "",
+    shape: 0.816,
+    alt: "White dog on a leather chair"
+  },
+  {
+    title: "",
+    category: "petraits",
+    image: "works/petraits-15.jpg",
+    thumb: "works/small/petraits-15.jpg",
+    size: "",
+    shape: 1.105,
+    alt: "Dog resting on a ladybug pillow"
   },
   {
     title: "Pet portrait",
@@ -123,6 +287,7 @@ const PAINTINGS = [
     image: "commissions/pet-huskies.jpg",
     size: '24" × 36"',
     framed: "",
+    shape: 1.397,
     status: "commission",
     description: "A commissioned watercolor portrait of two huskies."
   },
@@ -132,8 +297,481 @@ const PAINTINGS = [
     image: "commissions/pet-bulldog.jpg",
     size: '16" × 24"',
     framed: "",
+    shape: 0.766,
     status: "commission",
     description: "A commissioned watercolor portrait of a bulldog."
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-01.jpg",
+    thumb: "works/small/wildlife-01.jpg",
+    size: "",
+    shape: 0.737,
+    alt: "Bobcat on a rocky ledge"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-02.jpg",
+    thumb: "works/small/wildlife-02.jpg",
+    size: "",
+    shape: 0.727,
+    alt: "Raccoon and her kit in a tree"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-03.jpg",
+    thumb: "works/small/wildlife-03.jpg",
+    size: "",
+    shape: 1.226,
+    alt: "Mountain lion on a fallen branch"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-04.jpg",
+    thumb: "works/small/wildlife-04.jpg",
+    size: "",
+    shape: 0.746,
+    alt: "Wolf and pup howling"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-05.jpg",
+    thumb: "works/small/wildlife-05.jpg",
+    size: "",
+    shape: 1.260,
+    alt: "Orcas at sunset"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-06.jpg",
+    thumb: "works/small/wildlife-06.jpg",
+    size: "",
+    shape: 0.689,
+    alt: "Quail family among pine cones"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-07.jpg",
+    thumb: "works/small/wildlife-07.jpg",
+    size: "",
+    shape: 1.327,
+    alt: "Lion family with two cubs"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-08.jpg",
+    thumb: "works/small/wildlife-08.jpg",
+    size: "",
+    shape: 1.381,
+    alt: "Tiger"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-09.jpg",
+    thumb: "works/small/wildlife-09.jpg",
+    size: "",
+    shape: 1.430,
+    alt: "Close-up of a zebra's eye"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-10.jpg",
+    thumb: "works/small/wildlife-10.jpg",
+    size: "",
+    shape: 3.562,
+    alt: "Dolphins and pelicans in the surf"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-11.jpg",
+    thumb: "works/small/wildlife-11.jpg",
+    size: "",
+    shape: 1.362,
+    alt: "Monarch butterflies on a bird of paradise flower"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-12.jpg",
+    thumb: "works/small/wildlife-12.jpg",
+    size: "",
+    shape: 1.279,
+    alt: "Three fox kits"
+  },
+  {
+    title: "",
+    category: "wildlife",
+    image: "works/wildlife-13.jpg",
+    thumb: "works/small/wildlife-13.jpg",
+    size: "",
+    shape: 2.709,
+    alt: "Life cycle of the monarch butterfly"
+  },
+  {
+    title: "When Birds Meet",
+    category: "wildlife",
+    image: "paintings/when-birds-meet.jpg",
+    size: '11" × 14"',
+    framed: '20" × 24" framed',
+    shape: 1.431,
+    status: "available",
+    description: "Hummingbird meeting up with Bird of Paradise."
+  },
+  {
+    title: "Have We Met?",
+    category: "wildlife",
+    image: "paintings/have-we-met.jpg",
+    size: '7" × 10"',
+    framed: '14" × 17" framed',
+    shape: 0.742,
+    status: "available",
+    description: "A lilac-breasted roller mistaking a cluster of leaves for another of its kind."
+  },
+  {
+    title: "",
+    category: "lighthouses",
+    image: "works/lighthouses-01.jpg",
+    thumb: "works/small/lighthouses-01.jpg",
+    size: "",
+    shape: 1.359,
+    alt: "Screw-pile lighthouse above stormy green water"
+  },
+  {
+    title: "Old Point Loma Lighthouse",
+    category: "lighthouses",
+    image: "paintings/old-point-loma.jpg",
+    size: '6" × 20"',
+    framed: '11" × 25" framed',
+    shape: 3.522,
+    status: "available",
+    description: "The Old Point Loma Lighthouse at Cabrillo National Monument in San Diego."
+  },
+  {
+    title: "",
+    category: "botanical",
+    image: "works/botanical-01.jpg",
+    thumb: "works/small/botanical-01.jpg",
+    size: "",
+    shape: 1.298,
+    alt: "Hummingbird at a bird of paradise flower"
+  },
+  {
+    title: "",
+    category: "botanical",
+    image: "works/botanical-02.jpg",
+    thumb: "works/small/botanical-02.jpg",
+    size: "",
+    shape: 0.758,
+    alt: "Yellow and purple pansies"
+  },
+  {
+    title: "",
+    category: "botanical",
+    image: "works/botanical-03.jpg",
+    thumb: "works/small/botanical-03.jpg",
+    size: "",
+    shape: 0.716,
+    alt: "Sunflowers"
+  },
+  {
+    title: "",
+    category: "botanical",
+    image: "works/botanical-04.jpg",
+    thumb: "works/small/botanical-04.jpg",
+    size: "",
+    shape: 0.771,
+    alt: "Birds of paradise in bloom and drying"
+  },
+  {
+    title: "",
+    category: "botanical",
+    image: "works/botanical-05.jpg",
+    thumb: "works/small/botanical-05.jpg",
+    size: "",
+    shape: 0.704,
+    alt: "Yellow roses"
+  },
+  {
+    title: "",
+    category: "botanical",
+    image: "works/botanical-06.jpg",
+    thumb: "works/small/botanical-06.jpg",
+    size: "",
+    shape: 0.994,
+    alt: "White calla lilies"
+  },
+  {
+    title: "",
+    category: "botanical",
+    image: "works/botanical-07.jpg",
+    thumb: "works/small/botanical-07.jpg",
+    size: "",
+    shape: 0.696,
+    alt: "Red roses in an oval"
+  },
+  {
+    title: "",
+    category: "botanical",
+    image: "works/botanical-08.jpg",
+    thumb: "works/small/botanical-08.jpg",
+    size: "",
+    shape: 0.735,
+    alt: "Pitcher plants and flowers at a greenhouse window"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-01.jpg",
+    thumb: "works/small/land-and-sea-scape-01.jpg",
+    size: "",
+    shape: 1.360,
+    alt: "Lagoon and bluffs at sunset"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-02.jpg",
+    thumb: "works/small/land-and-sea-scape-02.jpg",
+    size: "",
+    shape: 1.286,
+    alt: "Coastal golf course and cliffs under a pine tree"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-03.jpg",
+    thumb: "works/small/land-and-sea-scape-03.jpg",
+    size: "",
+    shape: 1.770,
+    alt: "Three views of a coastal reserve from morning to dusk"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-04.jpg",
+    thumb: "works/small/land-and-sea-scape-04.jpg",
+    size: "",
+    shape: 1.368,
+    alt: "Cliffs, palms and a green shelter above a cove"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-05.jpg",
+    thumb: "works/small/land-and-sea-scape-05.jpg",
+    size: "",
+    shape: 1.328,
+    alt: "Canyon and river at sunset"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-06.jpg",
+    thumb: "works/small/land-and-sea-scape-06.jpg",
+    size: "",
+    shape: 1.413,
+    alt: "Three views of a river gorge"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-07.jpg",
+    thumb: "works/small/land-and-sea-scape-07.jpg",
+    size: "",
+    shape: 0.733,
+    alt: "Hot air balloons over hills"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-08.jpg",
+    thumb: "works/small/land-and-sea-scape-08.jpg",
+    size: "",
+    shape: 1.303,
+    alt: "Hillsides of poppies and wildflowers"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-09.jpg",
+    thumb: "works/small/land-and-sea-scape-09.jpg",
+    size: "",
+    shape: 0.713,
+    alt: "Wildflowers above a rocky cove"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-10.jpg",
+    thumb: "works/small/land-and-sea-scape-10.jpg",
+    size: "",
+    shape: 1.311,
+    alt: "Person and dog playing in the surf"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-11.jpg",
+    thumb: "works/small/land-and-sea-scape-11.jpg",
+    size: "",
+    shape: 2.701,
+    alt: "Sea wall and beach with a green lookout"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-12.jpg",
+    thumb: "works/small/land-and-sea-scape-12.jpg",
+    size: "",
+    shape: 0.733,
+    alt: "Lagoon seen through pine branches"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-13.jpg",
+    thumb: "works/small/land-and-sea-scape-13.jpg",
+    size: "",
+    shape: 1.931,
+    alt: "Mountains and a lake under pink clouds"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-14.jpg",
+    thumb: "works/small/land-and-sea-scape-14.jpg",
+    size: "",
+    shape: 0.779,
+    alt: "Beach stones on curling paper"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-15.jpg",
+    thumb: "works/small/land-and-sea-scape-15.jpg",
+    size: "",
+    shape: 0.769,
+    alt: "City rooftops at sunset"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-16.jpg",
+    thumb: "works/small/land-and-sea-scape-16.jpg",
+    size: "",
+    shape: 0.726,
+    alt: "Plaza and bell tower in the late afternoon"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-17.jpg",
+    thumb: "works/small/land-and-sea-scape-17.jpg",
+    size: "",
+    shape: 1.354,
+    alt: "Statue of Liberty and the harbor"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-18.jpg",
+    thumb: "works/small/land-and-sea-scape-18.jpg",
+    size: "",
+    shape: 0.779,
+    alt: "Face of the Statue of Liberty in bright colors"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-19.jpg",
+    thumb: "works/small/land-and-sea-scape-19.jpg",
+    size: "",
+    shape: 1.407,
+    alt: "Canal lined with colorful houses"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-20.jpg",
+    thumb: "works/small/land-and-sea-scape-20.jpg",
+    size: "",
+    shape: 1.362,
+    alt: "Red torii gate at low tide"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-21.jpg",
+    thumb: "works/small/land-and-sea-scape-21.jpg",
+    size: "",
+    shape: 2.703,
+    alt: "Red and silver train at Del Mar station"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-22.jpg",
+    thumb: "works/small/land-and-sea-scape-22.jpg",
+    size: "",
+    shape: 1.289,
+    alt: "Tudor-style rooftops at sunset"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-23.jpg",
+    thumb: "works/small/land-and-sea-scape-23.jpg",
+    size: "",
+    shape: 0.567,
+    alt: "Cat in an open doorway"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-24.jpg",
+    thumb: "works/small/land-and-sea-scape-24.jpg",
+    size: "",
+    shape: 0.728,
+    alt: "Front porch with a rocking chair and flowers"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-25.jpg",
+    thumb: "works/small/land-and-sea-scape-25.jpg",
+    size: "",
+    shape: 0.739,
+    alt: "Spaniel on the steps of a wooden house"
+  },
+  {
+    title: "",
+    category: "land-and-sea-scape",
+    image: "works/land-and-sea-scape-26.jpg",
+    thumb: "works/small/land-and-sea-scape-26.jpg",
+    size: "",
+    shape: 0.776,
+    alt: "The Western Wall in Jerusalem"
+  },
+  {
+    title: "Next Stop Del Mar",
+    category: "land-and-sea-scape",
+    image: "paintings/next-stop-del-mar.jpg",
+    size: '7.5" × 11.5"',
+    framed: "Wood frame with rounded corners",
+    shape: 1.585,
+    status: "available",
+    description: "The old Santa Fe railroad crossing under the iconic Del Mar Bridge, heading northbound on its run from San Diego to Los Angeles, with Torrey Pines State Park and, in the distance, Mount Soledad and La Jolla village."
   }
 ];
 

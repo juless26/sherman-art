@@ -39,6 +39,7 @@
   const category = new URLSearchParams(location.search).get("category");
   const inMenu = category && CATEGORIES[category];
   const list = inMenu ? allPaintings.filter(p => p.category === category) : allPaintings;
+  const altText = p => (p.alt || p.title) + ", watercolor by Mark Sherman";
   let shown = 0;
 
   function openPainting(i) {
@@ -46,7 +47,7 @@
     const p = list[shown];
     const img = document.getElementById("lb-img");
     img.src = IMG_DIR + p.image;
-    img.alt = p.title + ", watercolor by Mark Sherman";
+    img.alt = altText(p);
     document.getElementById("lb-title").textContent = p.title;
     document.getElementById("lb-meta").textContent = metaText(p);
     if (!lb.open) lb.showModal();
@@ -76,12 +77,12 @@
       fig.className = "gallery-card";
       const btn = document.createElement("button");
       btn.className = "gallery-item";
-      btn.setAttribute("aria-label", p.title + ", see larger");
+      btn.setAttribute("aria-label", (p.title || p.alt) + ", see larger");
       const img = document.createElement("img");
       img.loading = "lazy";
       if (p.shape) fig.style.setProperty("--ar", p.shape); // known shape, so rows don't jump while photos load
       img.src = IMG_DIR + (p.thumb || p.image);
-      img.alt = p.title + ", watercolor by Mark Sherman";
+      img.alt = altText(p);
       const setShape = () => img.naturalWidth && fig.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(3));
       img.addEventListener("load", setShape);
       btn.appendChild(img);
@@ -95,7 +96,8 @@
       m.className = "gallery-meta";
       m.textContent = metaText(p);
       cap.append(t, m);
-      fig.append(btn, cap);
+      fig.append(btn);
+      if (p.title || metaText(p)) fig.append(cap); // no caption when the title and size are unknown
       grid.appendChild(fig);
       setShape();
     });
