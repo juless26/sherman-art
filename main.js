@@ -104,7 +104,7 @@
       const p = list[i];
       if (p.thumb && p.shape) {
         img.sizes = Math.ceil(img.closest(".gallery-card").clientWidth) + "px";
-        img.srcset = IMG_DIR + p.thumb + " " + px(p.shape > 2 ? 1600 : 900, p.shape) + "w, " + IMG_DIR + p.image + " " + px(2000, p.shape) + "w";
+        img.srcset = IMG_DIR + p.thumb + " " + px(p.shape > 2 ? 1600 : 900, p.shape) + "w, " + IMG_DIR + p.image + " " + px(p.shape > 2 ? 2600 : 2000, p.shape) + "w";
       }
       img.src = IMG_DIR + (p.thumb || p.image);
     });
