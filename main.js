@@ -31,7 +31,7 @@
   // ---- Works gallery and full-screen viewer ----
   const grid = document.getElementById("grid");
   const lb = document.getElementById("lightbox");
-  const metaText = p => [p.size, p.status === "sold" ? "Sold" : p.price].filter(Boolean).join(" · ");
+  const metaText = p => [p.size, p.status === "sold" ? "Sold" : ""].filter(Boolean).join(" · ");
 
   // Works For Sale uses the FOR_SALE list; Works uses PAINTINGS. A menu link such as
   // for-sale.html?category=lighthouses shows only the paintings in that category.
