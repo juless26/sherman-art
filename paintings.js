@@ -413,7 +413,7 @@ const PAINTINGS = [
   },
   {
     title: "",
-    category: "architecture lighthouses",
+    category: "architecture",
     image: "works/lighthouses-01.jpg",
     thumb: "works/small/lighthouses-01.jpg",
     size: "",
