@@ -160,133 +160,13 @@ const SLIDESHOW = [
 */
 const FOR_SALE = [
   {
-    title: "Assateague, VA",
-    category: "lighthouses",
-    image: "for-sale/assateague-va.jpg",
-    thumb: "for-sale/small/assateague-va.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Barnegat, NJ",
-    category: "lighthouses",
-    image: "for-sale/barnegat-nj.jpg",
-    thumb: "for-sale/small/barnegat-nj.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Cape Florida, FL",
-    category: "lighthouses",
-    image: "for-sale/cape-florida-fl.jpg",
-    thumb: "for-sale/small/cape-florida-fl.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "East Brother, CA",
-    category: "lighthouses",
-    image: "for-sale/east-brother-ca.jpg",
-    thumb: "for-sale/small/east-brother-ca.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Fire Island, NY",
-    category: "lighthouses",
-    image: "for-sale/fire-island-ny.jpg",
-    thumb: "for-sale/small/fire-island-ny.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Jeffery Hook, NY",
-    category: "lighthouses",
-    image: "for-sale/jeffery-hook-ny.jpg",
-    thumb: "for-sale/small/jeffery-hook-ny.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Key West, FL",
-    category: "lighthouses",
-    image: "for-sale/key-west-fl.jpg",
-    thumb: "for-sale/small/key-west-fl.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Morris Island, SC",
-    category: "lighthouses",
-    image: "for-sale/morris-island-sc.jpg",
-    thumb: "for-sale/small/morris-island-sc.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Point Pinos, CA",
-    category: "lighthouses",
-    image: "for-sale/point-pinos-ca.jpg",
-    thumb: "for-sale/small/point-pinos-ca.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Sanibel Island, FL",
-    category: "lighthouses",
-    image: "for-sale/sanibel-island-fl.jpg",
-    thumb: "for-sale/small/sanibel-island-fl.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Whitefish Point, MI",
-    category: "lighthouses",
-    image: "for-sale/whitefish-point-mi.jpg",
-    thumb: "for-sale/small/whitefish-point-mi.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
-    title: "Yaquina Bay, OR",
-    category: "lighthouses",
-    image: "for-sale/yaquina-bay-or.jpg",
-    thumb: "for-sale/small/yaquina-bay-or.jpg",
-    size: '20.5" × 30"',
-    price: "",
-    shape: 1.463,
-    status: "available"
-  },
-  {
     title: "Tipping Point",
     category: "wildlife",
     image: "for-sale/tipping-point.jpg",
     thumb: "for-sale/small/tipping-point.jpg",
     size: '22.5" × 30", deckle edge',
     price: "",
-    shape: 1.333,
+    shape: 1.404,
     status: "available"
   },
   {
@@ -296,7 +176,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/a-very-still-life.jpg",
     size: '17.5" × 13.5"',
     price: "",
-    shape: 0.771,
+    shape: 0.795,
     status: "available"
   },
   {
@@ -306,7 +186,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/art-of-racing.jpg",
     size: '11" × 16", deckle edge',
     price: "",
-    shape: 1.455,
+    shape: 1.46,
     status: "available"
   },
   {
@@ -316,17 +196,17 @@ const FOR_SALE = [
     thumb: "for-sale/small/beach-boy.jpg",
     size: '4" × 6"',
     price: "",
-    shape: 1.500,
+    shape: 1.584,
     status: "available"
   },
   {
     title: "Best Price",
-    category: "wildlife",
+    category: "portraits",
     image: "for-sale/best-price.jpg",
     thumb: "for-sale/small/best-price.jpg",
     size: '17" × 12.5"',
     price: "",
-    shape: 0.735,
+    shape: 0.754,
     status: "available"
   },
   {
@@ -336,7 +216,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/bird-meets-bird.jpg",
     size: '9.5" × 7.5"',
     price: "",
-    shape: 0.789,
+    shape: 0.769,
     status: "available"
   },
   {
@@ -346,7 +226,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/classic-del-mar.jpg",
     size: '7.5" × 30", deckle edge',
     price: "",
-    shape: 4.000,
+    shape: 5.608,
     status: "available"
   },
   {
@@ -356,7 +236,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/copper-river-hunter.jpg",
     size: '10" × 22.5", deckle edge',
     price: "",
-    shape: 2.250,
+    shape: 2.385,
     status: "available"
   },
   {
@@ -366,7 +246,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/cow-and-a-half.jpg",
     size: '9" × 9"',
     price: "",
-    shape: 1.000,
+    shape: 1.016,
     status: "available"
   },
   {
@@ -376,7 +256,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/dripping-with-love.jpg",
     size: '9.5" × 6.5"',
     price: "",
-    shape: 0.684,
+    shape: 0.757,
     status: "available"
   },
   {
@@ -386,7 +266,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/flowers-through-picasso.jpg",
     size: '15.5" × 13.5"',
     price: "",
-    shape: 0.871,
+    shape: 0.765,
     status: "available"
   },
   {
@@ -396,7 +276,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/giant-bird-of-paradise.jpg",
     size: '30" × 22.5", deckle edge',
     price: "",
-    shape: 0.750,
+    shape: 0.713,
     status: "available"
   },
   {
@@ -406,7 +286,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/guia-lighthouse-macau.jpg",
     size: '7.5" × 4.5"',
     price: "",
-    shape: 0.600,
+    shape: 0.603,
     status: "available"
   },
   {
@@ -416,7 +296,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/halong-bay.jpg",
     size: '5" × 7"',
     price: "",
-    shape: 1.400,
+    shape: 1.314,
     status: "available"
   },
   {
@@ -426,7 +306,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/herding-mustangs.jpg",
     size: '12.5" × 22.5", deckle edge',
     price: "",
-    shape: 1.800,
+    shape: 2.024,
     status: "available"
   },
   {
@@ -436,7 +316,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/justify-3x.jpg",
     size: '14" × 17.5"',
     price: "",
-    shape: 1.250,
+    shape: 1.501,
     status: "available"
   },
   {
@@ -446,17 +326,17 @@ const FOR_SALE = [
     thumb: "for-sale/small/la-costa-11.jpg",
     size: '10.5" × 14.5"',
     price: "",
-    shape: 1.381,
+    shape: 1.397,
     status: "available"
   },
   {
     title: "Looking at You",
-    category: "wildlife",
+    category: "portraits",
     image: "for-sale/looking-at-you.jpg",
     thumb: "for-sale/small/looking-at-you.jpg",
     size: '24" × 17.5"',
     price: "",
-    shape: 0.729,
+    shape: 0.702,
     status: "available"
   },
   {
@@ -466,7 +346,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/nyquists-quest.jpg",
     size: '13.5" × 17.5"',
     price: "",
-    shape: 1.296,
+    shape: 1.286,
     status: "available"
   },
   {
@@ -476,7 +356,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/oxpecker-what-oxpecker.jpg",
     size: '14" × 18"',
     price: "",
-    shape: 1.286,
+    shape: 1.355,
     status: "available"
   },
   {
@@ -484,9 +364,9 @@ const FOR_SALE = [
     category: "botanical",
     image: "for-sale/picassos-hands-holding-sun-flowers.jpg",
     thumb: "for-sale/small/picassos-hands-holding-sun-flowers.jpg",
-    size: '22.5" × 30", deckle edge',
+    size: '30" × 22.5", deckle edge',
     price: "",
-    shape: 1.333,
+    shape: 0.791,
     status: "available"
   },
   {
@@ -496,7 +376,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/red-rock-crossing-sedona.jpg",
     size: '10.5" × 14.5"',
     price: "",
-    shape: 1.381,
+    shape: 1.377,
     status: "available"
   },
   {
@@ -506,7 +386,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/rich-strike-at-80-to-1.jpg",
     size: '18" × 14"',
     price: "",
-    shape: 0.778,
+    shape: 0.775,
     status: "available"
   },
   {
@@ -516,12 +396,12 @@ const FOR_SALE = [
     thumb: "for-sale/small/san-miguel-dallende.jpg",
     size: '5" × 7"',
     price: "",
-    shape: 1.400,
+    shape: 1.475,
     status: "available"
   },
   {
     title: "Torrey Pines Staring Contest",
-    category: "land-and-sea-scape",
+    category: "wildlife",
     image: "for-sale/torrey-pines-staring-contest.jpg",
     thumb: "for-sale/small/torrey-pines-staring-contest.jpg",
     size: '14" × 20"',
@@ -536,7 +416,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/vigilance.jpg",
     size: '9" × 9"',
     price: "",
-    shape: 1.000,
+    shape: 1.036,
     status: "available"
   },
   {
@@ -546,17 +426,17 @@ const FOR_SALE = [
     thumb: "for-sale/small/white-knight.jpg",
     size: '18" × 14.5"',
     price: "",
-    shape: 0.806,
+    shape: 0.844,
     status: "available"
   },
   {
     title: "Will Fur Fly?",
-    category: "wildlife",
+    category: "petraits",
     image: "for-sale/will-fur-fly.jpg",
     thumb: "for-sale/small/will-fur-fly.jpg",
-    size: '11" × 14.5"',
+    size: '14.5" × 11"',
     price: "",
-    shape: 1.318,
+    shape: 0.732,
     status: "available"
   },
   {
@@ -566,7 +446,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/yellow-for-you.jpg",
     size: '11" × 8"',
     price: "",
-    shape: 0.727,
+    shape: 0.787,
     status: "available"
   },
   {
@@ -576,7 +456,7 @@ const FOR_SALE = [
     thumb: "for-sale/small/yo-lookin-at-me.jpg",
     size: '9.5" × 7.5"',
     price: "",
-    shape: 0.789,
+    shape: 0.815,
     status: "available"
   },
   {
@@ -586,7 +466,127 @@ const FOR_SALE = [
     thumb: "for-sale/small/you-look-familiar.jpg",
     size: '9" × 6"',
     price: "",
-    shape: 0.667,
+    shape: 0.723,
+    status: "available"
+  },
+  {
+    title: "Assateague, VA",
+    category: "lighthouses",
+    image: "for-sale/assateague-va.jpg",
+    thumb: "for-sale/small/assateague-va.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.349,
+    status: "available"
+  },
+  {
+    title: "Barnegat, NJ",
+    category: "lighthouses",
+    image: "for-sale/barnegat-nj.jpg",
+    thumb: "for-sale/small/barnegat-nj.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.361,
+    status: "available"
+  },
+  {
+    title: "Cape Florida, FL",
+    category: "lighthouses",
+    image: "for-sale/cape-florida-fl.jpg",
+    thumb: "for-sale/small/cape-florida-fl.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.341,
+    status: "available"
+  },
+  {
+    title: "East Brother, CA",
+    category: "lighthouses",
+    image: "for-sale/east-brother-ca.jpg",
+    thumb: "for-sale/small/east-brother-ca.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.355,
+    status: "available"
+  },
+  {
+    title: "Fire Island, NY",
+    category: "lighthouses",
+    image: "for-sale/fire-island-ny.jpg",
+    thumb: "for-sale/small/fire-island-ny.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.345,
+    status: "available"
+  },
+  {
+    title: "Jeffery Hook, NY",
+    category: "lighthouses",
+    image: "for-sale/jeffery-hook-ny.jpg",
+    thumb: "for-sale/small/jeffery-hook-ny.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.354,
+    status: "available"
+  },
+  {
+    title: "Key West, FL",
+    category: "lighthouses",
+    image: "for-sale/key-west-fl.jpg",
+    thumb: "for-sale/small/key-west-fl.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.331,
+    status: "available"
+  },
+  {
+    title: "Morris Island, SC",
+    category: "lighthouses",
+    image: "for-sale/morris-island-sc.jpg",
+    thumb: "for-sale/small/morris-island-sc.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.347,
+    status: "available"
+  },
+  {
+    title: "Point Pinos, CA",
+    category: "lighthouses",
+    image: "for-sale/point-pinos-ca.jpg",
+    thumb: "for-sale/small/point-pinos-ca.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.313,
+    status: "available"
+  },
+  {
+    title: "Sanibel Island, FL",
+    category: "lighthouses",
+    image: "for-sale/sanibel-island-fl.jpg",
+    thumb: "for-sale/small/sanibel-island-fl.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.334,
+    status: "available"
+  },
+  {
+    title: "Whitefish Point, MI",
+    category: "lighthouses",
+    image: "for-sale/whitefish-point-mi.jpg",
+    thumb: "for-sale/small/whitefish-point-mi.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.346,
+    status: "available"
+  },
+  {
+    title: "Yaquina Bay, OR",
+    category: "lighthouses",
+    image: "for-sale/yaquina-bay-or.jpg",
+    thumb: "for-sale/small/yaquina-bay-or.jpg",
+    size: '20.5" × 30"',
+    price: "",
+    shape: 1.349,
     status: "available"
   }
 ];
