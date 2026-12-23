@@ -31,12 +31,19 @@
   // ---- Works gallery and full-screen viewer ----
   const grid = document.getElementById("grid");
   const lb = document.getElementById("lightbox");
-  const metaText = p => [p.size, p.status === "sold" ? "Sold" : ""].filter(Boolean).join(" · ");
+  const metaText = p => [p.size, p.status === "sold" ? "Sold" : p.price].filter(Boolean).join(" · ");
+
+  // Works For Sale uses the FOR_SALE list; Works uses PAINTINGS. A menu link such as
+  // for-sale.html?category=lighthouses shows only the paintings in that category.
+  const allPaintings = !grid ? [] : grid.dataset.list === "for-sale" ? FOR_SALE : PAINTINGS;
+  const category = new URLSearchParams(location.search).get("category");
+  const inMenu = category && CATEGORIES[category];
+  const list = inMenu ? allPaintings.filter(p => p.category === category) : allPaintings;
   let shown = 0;
 
   function openPainting(i) {
-    shown = (i + PAINTINGS.length) % PAINTINGS.length;
-    const p = PAINTINGS[shown];
+    shown = (i + list.length) % list.length;
+    const p = list[shown];
     const img = document.getElementById("lb-img");
     img.src = IMG_DIR + p.image;
     img.alt = p.title + ", watercolor by Mark Sherman";
@@ -45,8 +52,24 @@
     if (!lb.open) lb.showModal();
   }
 
-  if (grid && typeof PAINTINGS !== "undefined") {
-    PAINTINGS.forEach((p, i) => {
+  if (grid) {
+    if (inMenu) {
+      const heading = document.getElementById("category-title");
+      heading.textContent = CATEGORIES[category];
+      heading.hidden = false;
+      document.title = CATEGORIES[category] + " | " + document.title;
+      const page = location.pathname.split("/").pop().replace(/\.html$/, "");
+      document.querySelectorAll(".nav-menu a").forEach(a => {
+        if (a.getAttribute("href") === page + ".html?category=" + category) a.setAttribute("aria-current", "page");
+      });
+    }
+    if (!list.length) {
+      const none = document.createElement("p");
+      none.className = "gallery-empty";
+      none.textContent = "No paintings in this category right now.";
+      grid.appendChild(none);
+    }
+    list.forEach((p, i) => {
       // Each painting: the picture (click for a larger view), then title and size underneath.
       // Rows line up like a gallery wall: each picture gets width in proportion to its shape.
       const fig = document.createElement("figure");
@@ -55,7 +78,9 @@
       btn.className = "gallery-item";
       btn.setAttribute("aria-label", p.title + ", see larger");
       const img = document.createElement("img");
-      img.src = IMG_DIR + p.image;
+      img.loading = "lazy";
+      if (p.shape) fig.style.setProperty("--ar", p.shape); // known shape, so rows don't jump while photos load
+      img.src = IMG_DIR + (p.thumb || p.image);
       img.alt = p.title + ", watercolor by Mark Sherman";
       const setShape = () => img.naturalWidth && fig.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(3));
       img.addEventListener("load", setShape);
@@ -96,6 +121,21 @@
       if (e.key === "ArrowRight") openPainting(shown + 1);
     });
   }
+
+  // ---- Pull-down menus. Hover opens them with a mouse (styles.css); the arrow button opens them by tap or keyboard. ----
+  const toggles = document.querySelectorAll(".nav-toggle");
+  const closeMenus = except => toggles.forEach(t => { if (t !== except) t.setAttribute("aria-expanded", "false"); });
+  toggles.forEach(t => t.addEventListener("click", () => {
+    closeMenus(t);
+    t.setAttribute("aria-expanded", t.getAttribute("aria-expanded") === "true" ? "false" : "true");
+  }));
+  document.addEventListener("click", e => { if (!e.target.closest(".nav-group")) closeMenus(); });
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    const open = document.querySelector('.nav-toggle[aria-expanded="true"]');
+    closeMenus();
+    if (open) open.focus();
+  });
 
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
