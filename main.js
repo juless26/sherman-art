@@ -79,7 +79,6 @@
       const img = document.createElement("img");
       img.loading = "lazy";
       if (p.shape) fig.style.setProperty("--ar", p.shape); // known shape, so rows don't jump while photos load
-      img.src = IMG_DIR + (p.thumb || p.image);
       img.alt = altText(p);
       const setShape = () => img.naturalWidth && fig.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(3));
       img.addEventListener("load", setShape);
@@ -98,6 +97,16 @@
       if (p.title || metaText(p)) fig.append(cap); // no caption when the title and size are unknown
       grid.appendChild(fig);
       setShape();
+    });
+    // Load each photo at the size it shows on this screen: the small copy when that is enough, the large one when it isn't.
+    const px = (long, ar) => Math.round(ar >= 1 ? long : long * ar);
+    grid.querySelectorAll(".gallery-item img").forEach((img, i) => {
+      const p = list[i];
+      if (p.thumb && p.shape) {
+        img.sizes = Math.ceil(img.closest(".gallery-card").clientWidth) + "px";
+        img.srcset = IMG_DIR + p.thumb + " " + px(p.shape > 2 ? 1600 : 900, p.shape) + "w, " + IMG_DIR + p.image + " " + px(2000, p.shape) + "w";
+      }
+      img.src = IMG_DIR + (p.thumb || p.image);
     });
   }
 
