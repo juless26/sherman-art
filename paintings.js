@@ -719,9 +719,9 @@ const PAINTINGS = [
 */
 const SLIDESHOW = [
   { image: "commissions/pet-huskies.jpg",             alt: "Pet portrait" },
-  { image: "commissions/pet-bulldog.jpg",             alt: "Pet portrait" },
   { image: "for-sale/point-pinos-ca.jpg",            alt: "Point Pinos, CA" },
   { image: "works/portraits-02.jpg",                  alt: "Portrait" },
+  { image: "commissions/pet-bulldog.jpg",             alt: "Pet portrait" },
   { image: "commissions/tipping-point.jpg",           alt: "Tipping Point" }
 ];
 
