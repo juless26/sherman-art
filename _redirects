@@ -1,3 +1,7 @@
 # The Commissions page was removed; old links go to Works.
 /commissions       /works.html  301
 /commissions.html  /works.html  301
+
+# The Teaching page was removed; old links go to Contact.
+/teaching          /contact.html  301
+/teaching.html     /contact.html  301
