@@ -1063,7 +1063,7 @@ const FOR_SALE = [
     status: "available"
   },
   {
-    title: "Jeffery Hook, NY",
+    title: "Jeffrey Hook, NY",
     category: "lighthouses",
     image: "for-sale/jeffery-hook-ny.jpg",
     thumb: "for-sale/small/jeffery-hook-ny.jpg",
