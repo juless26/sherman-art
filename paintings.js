@@ -419,26 +419,6 @@ const PAINTINGS = [
     alt: "Life cycle of the monarch butterfly"
   },
   {
-    title: "When Birds Meet",
-    category: "wildlife",
-    image: "paintings/when-birds-meet.jpg",
-    size: '11" × 14"',
-    framed: '20" × 24" framed',
-    shape: 1.431,
-    status: "available",
-    description: "Hummingbird meeting up with Bird of Paradise."
-  },
-  {
-    title: "Have We Met?",
-    category: "wildlife",
-    image: "paintings/have-we-met.jpg",
-    size: '7" × 10"',
-    framed: '14" × 17" framed',
-    shape: 0.742,
-    status: "available",
-    description: "A lilac-breasted roller mistaking a cluster of leaves for another of its kind."
-  },
-  {
     title: "",
     category: "lighthouses",
     image: "works/lighthouses-01.jpg",
@@ -446,16 +426,6 @@ const PAINTINGS = [
     size: "",
     shape: 1.359,
     alt: "Screw-pile lighthouse above stormy green water"
-  },
-  {
-    title: "Old Point Loma Lighthouse",
-    category: "lighthouses",
-    image: "paintings/old-point-loma.jpg",
-    size: '6" × 20"',
-    framed: '11" × 25" framed',
-    shape: 3.522,
-    status: "available",
-    description: "The Old Point Loma Lighthouse at Cabrillo National Monument in San Diego."
   },
   {
     title: "",
@@ -577,15 +547,6 @@ const PAINTINGS = [
   {
     title: "",
     category: "land-and-sea-scape",
-    image: "works/land-and-sea-scape-06.jpg",
-    thumb: "works/small/land-and-sea-scape-06.jpg",
-    size: "",
-    shape: 1.413,
-    alt: "Three views of a river gorge"
-  },
-  {
-    title: "",
-    category: "land-and-sea-scape",
     image: "works/land-and-sea-scape-07.jpg",
     thumb: "works/small/land-and-sea-scape-07.jpg",
     size: "",
@@ -636,15 +597,6 @@ const PAINTINGS = [
     size: "",
     shape: 0.733,
     alt: "Lagoon seen through pine branches"
-  },
-  {
-    title: "",
-    category: "land-and-sea-scape",
-    image: "works/land-and-sea-scape-13.jpg",
-    thumb: "works/small/land-and-sea-scape-13.jpg",
-    size: "",
-    shape: 1.931,
-    alt: "Mountains and a lake under pink clouds"
   },
   {
     title: "",
@@ -762,16 +714,6 @@ const PAINTINGS = [
     size: "",
     shape: 0.776,
     alt: "The Western Wall in Jerusalem"
-  },
-  {
-    title: "Next Stop Del Mar",
-    category: "land-and-sea-scape",
-    image: "paintings/next-stop-del-mar.jpg",
-    size: '7.5" × 11.5"',
-    framed: "Wood frame with rounded corners",
-    shape: 1.585,
-    status: "available",
-    description: "The old Santa Fe railroad crossing under the iconic Del Mar Bridge, heading northbound on its run from San Diego to Los Angeles, with Torrey Pines State Park and, in the distance, Mount Soledad and La Jolla village."
   }
 ];
 
