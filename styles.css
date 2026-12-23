@@ -374,25 +374,32 @@ a:hover { color: var(--accent-hover); }
   background: rgba(255, 255, 255, 0.97);
   color: var(--ink);
 }
-.viewer[open] { display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; }
-.viewer::backdrop { background: rgba(255, 255, 255, 0.97); }
-.viewer-figure {
-  grid-column: 2;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
+/* The columns hug the painting, so the arrows sit at its sides and the X at its top right corner */
+.viewer[open] {
+  --side: 52px;
+  display: grid;
+  grid-template-columns: var(--side) auto var(--side);
+  justify-content: center;
+  align-content: center;
 }
+.viewer::backdrop { background: rgba(255, 255, 255, 0.97); }
+.viewer-figure { display: contents; }
 .viewer-figure img {
-  max-width: 100%;
-  max-height: calc(100vh - 120px);
+  grid-column: 2;
+  grid-row: 2;
+  max-width: calc(100vw - 2 * var(--side));
+  max-height: calc(100vh - 140px);
   max-height: calc(100dvh - 140px);
   width: auto;
   height: auto;
   object-fit: contain;
 }
 .viewer-caption {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  width: 0;
+  min-width: 100%; /* a long title wraps instead of pushing the arrows away from the painting */
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -409,13 +416,14 @@ a:hover { color: var(--accent-hover); }
   cursor: pointer;
   line-height: 1;
 }
-.viewer-close { position: absolute; top: 14px; right: 20px; font-size: 36px; padding: 6px 10px; }
+.viewer-close { grid-column: 2; grid-row: 1; justify-self: end; margin-right: -10px; font-size: 36px; padding: 4px 10px; }
 .viewer-arrow { font-size: 48px; padding: 12px; color: var(--muted); }
 .viewer-arrow:hover, .viewer-close:hover { color: var(--accent); }
-.viewer-prev { grid-column: 1; justify-self: center; }
-.viewer-next { grid-column: 3; justify-self: center; }
+.viewer-arrow { grid-row: 2; align-self: center; }
+.viewer-prev { grid-column: 1; justify-self: end; }
+.viewer-next { grid-column: 3; justify-self: start; }
 @media (max-width: 640px) {
-  .viewer[open] { grid-template-columns: 36px 1fr 36px; }
+  .viewer[open] { --side: 36px; }
   .viewer-arrow { font-size: 36px; padding: 4px; }
 }
 

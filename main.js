@@ -23,7 +23,7 @@
       slides[current].classList.add("is-active");
     };
     show(0);
-    if (!reduceMotion && SLIDESHOW.length > 1) setInterval(() => show(current + 1), 5500);
+    if (!reduceMotion && SLIDESHOW.length > 1) setInterval(() => show(current + 1), 4000);
   }
 
   // ---- Works gallery and full-screen viewer ----
