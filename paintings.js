@@ -10,7 +10,8 @@
   Sizes are image size (width × height, in inches), then the framed outside size.
 */
 /* The pull-down menu categories. A painting's "category" must match one of the short names on the left.
-   To show a painting in two categories, put a space between them: "architecture lighthouses". */
+   To show a painting in two categories, put a space between them: "architecture lighthouses".
+   With category: "" a painting shows only on the full page, not under any category. */
 const CATEGORIES = {
   "portraits": "Portraits",
   "petraits": "Petraits",
@@ -817,7 +818,7 @@ const FOR_SALE = [
   },
   {
     title: "Dripping With Love",
-    category: "botanical",
+    category: "",
     image: "for-sale/dripping-with-love.jpg",
     thumb: "for-sale/small/dripping-with-love.jpg",
     size: '9.5" × 6.5"',
