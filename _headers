@@ -1,0 +1,3 @@
+# Browsers keep photos for a day, so pages open faster on a second visit.
+/images/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

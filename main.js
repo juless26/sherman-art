@@ -3,17 +3,36 @@
   const IMG_DIR = "images/";
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Every .webp photo has two lighter copies with the same name, in the small and medium folders next to it.
+  // photoSet lists all three so the browser can pick the lightest one that still looks sharp.
+  const copy = (image, size) => IMG_DIR + (image.endsWith(".webp") ? image.replace("/", "/" + size + "/") : image);
+  const photoSet = (image, shape) => {
+    if (!image.endsWith(".webp")) return "";
+    const px = long => Math.round(shape >= 1 ? long : long * shape);
+    const [s, m, l] = shape > 2 ? [1600, 2000, 2600] : [900, 1400, 2000];
+    return copy(image, "small") + " " + px(s) + "w, " + copy(image, "medium") + " " + px(m) + "w, " + IMG_DIR + image + " " + px(l) + "w";
+  };
+  const sizeFor = width => Math.ceil(width * 0.8) + "px"; // 0.8: past this, extra pixels add weight but no visible detail
+
   // ---- Home page slideshow (photos listed under SLIDESHOW in paintings.js) ----
   const hero = document.getElementById("hero");
   if (hero && typeof SLIDESHOW !== "undefined") {
     SLIDESHOW.forEach((s, i) => {
       const img = document.createElement("img");
-      img.src = IMG_DIR + s.image;
       img.alt = (s.alt || "Painting") + " by Mark Sherman";
       img.className = "hero-slide" + (i === 0 ? " is-active" : "");
-      img.loading = i === 0 ? "eager" : "lazy";
       hero.appendChild(img);
     });
+    // Load only the painting on screen and the next one, not all of them at once
+    const load = n => {
+      const i = n % SLIDESHOW.length, img = hero.querySelectorAll(".hero-slide")[i];
+      if (img.src) return img;
+      img.sizes = sizeFor(hero.clientWidth);
+      img.srcset = photoSet(SLIDESHOW[i].image, 1.4);
+      img.src = IMG_DIR + SLIDESHOW[i].image;
+      return img;
+    };
+    load(0).addEventListener("load", () => load(1), { once: true });
     let current = 0;
     const show = n => {
       const slides = hero.querySelectorAll(".hero-slide");
@@ -21,9 +40,13 @@
       slides[current].classList.remove("is-active");
       current = (n + slides.length) % slides.length;
       slides[current].classList.add("is-active");
+      if (n > 0) load(current + 1);
     };
     show(0);
-    if (!reduceMotion && SLIDESHOW.length > 1) setInterval(() => show(current + 1), 4000);
+    if (!reduceMotion && SLIDESHOW.length > 1) setInterval(() => {
+      const next = load(current + 1);
+      if (next.complete && next.naturalWidth) show(current + 1); // wait if the next painting is still loading
+    }, 4000);
   }
 
   // ---- Works gallery and full-screen viewer ----
@@ -44,11 +67,37 @@
     shown = (i + list.length) % list.length;
     const p = list[shown];
     const img = document.getElementById("lb-img");
-    img.src = IMG_DIR + p.image;
     img.alt = altText(p);
     document.getElementById("lb-title").textContent = p.title;
     document.getElementById("lb-meta").textContent = metaText(p);
     if (!lb.open) lb.showModal();
+    // Show the copy that is already loaded right away, then swap in the sharper one when it arrives
+    const inGrid = grid.querySelectorAll(".gallery-item img")[shown];
+    img.src = (inGrid.complete && inGrid.currentSrc) || copy(p.image, "small");
+    const width = fitViewer();
+    const sharp = fetchPhoto(p, width);
+    sharp.onload = () => {
+      if (list[shown] !== p) return;
+      img.src = sharp.currentSrc || sharp.src;
+      fetchPhoto(list[(shown + 1) % list.length], width); // get the next one ready
+    };
+  }
+
+  function fetchPhoto(p, width) {
+    const img = new Image();
+    img.sizes = sizeFor(width);
+    img.srcset = photoSet(p.image, p.shape || 1.4);
+    img.src = IMG_DIR + p.image;
+    return img;
+  }
+
+  // Size the painting to fill the space between the arrows, whichever copy is showing
+  function fitViewer() {
+    const side = parseFloat(getComputedStyle(lb).getPropertyValue("--side")) || 0;
+    const shape = list[shown].shape || 1.4;
+    const width = Math.floor(Math.min(innerWidth - 2 * side, (innerHeight - 150) * shape));
+    document.getElementById("lb-img").style.width = width + "px";
+    return width;
   }
 
   if (grid) {
@@ -77,7 +126,7 @@
       btn.className = "gallery-item";
       btn.setAttribute("aria-label", (p.title || p.alt) + ", see larger");
       const img = document.createElement("img");
-      img.loading = "lazy";
+      img.loading = i < 4 ? "eager" : "lazy"; // the top row loads first; the rest load as you scroll
       if (p.shape) fig.style.setProperty("--ar", p.shape); // known shape, so rows don't jump while photos load
       img.alt = altText(p);
       const setShape = () => img.naturalWidth && fig.style.setProperty("--ar", (img.naturalWidth / img.naturalHeight).toFixed(3));
@@ -98,15 +147,14 @@
       grid.appendChild(fig);
       setShape();
     });
-    // Load each photo at the size it shows on this screen: the small copy when that is enough, the large one when it isn't.
-    const px = (long, ar) => Math.round(ar >= 1 ? long : long * ar);
+    // Load each photo at the size it shows on this screen
     grid.querySelectorAll(".gallery-item img").forEach((img, i) => {
       const p = list[i];
-      if (p.thumb && p.shape) {
-        img.sizes = Math.ceil(img.closest(".gallery-card").clientWidth) + "px";
-        img.srcset = IMG_DIR + p.thumb + " " + px(p.shape > 2 ? 1600 : 900, p.shape) + "w, " + IMG_DIR + p.image + " " + px(p.shape > 2 ? 2600 : 2000, p.shape) + "w";
+      if (p.shape) {
+        img.sizes = sizeFor(img.closest(".gallery-card").clientWidth);
+        img.srcset = photoSet(p.image, p.shape);
       }
-      img.src = IMG_DIR + (p.thumb || p.image);
+      img.src = copy(p.image, "medium");
     });
   }
 
@@ -115,6 +163,7 @@
     document.getElementById("lb-prev").addEventListener("click", () => openPainting(shown - 1));
     document.getElementById("lb-next").addEventListener("click", () => openPainting(shown + 1));
     lb.addEventListener("click", e => { if (e.target === lb) lb.close(); });
+    window.addEventListener("resize", () => { if (lb.open) fitViewer(); });
     // Swipe left or right on a phone to move between paintings
     let startX = null;
     lb.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });

@@ -10,7 +10,7 @@ A plain HTML site. No build step. Netlify serves the folder as it is.
 - `paintings.js` – the list of paintings shown on the Works page, and the list of slideshow photos. Edit this file to add, remove or mark a painting sold
 - `styles.css` – colors, fonts and layout
 - `main.js` – builds the slideshow, the Works grid and the larger view from `paintings.js`
-- `images/paintings/` and `images/commissions/` – painting photos
+- `images/works/` and `images/for-sale/` – painting photos. Each `.webp` photo has lighter copies with the same name in the `medium` and `small` folders
 - `download-images.sh` – one-time script that pulls the painting photos from Etsy
 
 ## Add a painting
