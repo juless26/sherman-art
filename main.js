@@ -93,9 +93,9 @@
 
   // Size the painting to fill the space between the arrows, whichever copy is showing
   function fitViewer() {
-    const side = parseFloat(getComputedStyle(lb).getPropertyValue("--side")) || 0;
+    const css = name => parseFloat(getComputedStyle(lb).getPropertyValue(name)) || 0;
     const shape = list[shown].shape || 1.4;
-    const width = Math.floor(Math.min(innerWidth - 2 * side, (innerHeight - 150) * shape));
+    const width = Math.floor(Math.min(innerWidth - 2 * css("--side"), (innerHeight - css("--reserve")) * shape));
     document.getElementById("lb-img").style.width = width + "px";
     return width;
   }

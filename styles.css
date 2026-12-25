@@ -114,6 +114,14 @@ a:hover { color: var(--accent-hover); }
 .nav-toggle[aria-expanded="true"] + .nav-menu { display: block; }
 @media (hover: hover) { .nav-group:hover .nav-menu { display: block; } }
 
+.nav-toggle[aria-expanded="true"]::before { transform: translateY(2px) rotate(225deg); } /* arrow points up while its menu is open */
+/* Touch screens need larger areas to tap */
+@media (hover: none) {
+  .nav { row-gap: 0; }
+  .nav a { padding-block: 12px; }
+  .nav-toggle { padding: 18px 15px; margin-left: -4px; }
+}
+
 /* ---- Home page slideshow ---- */
 .hero { max-width: 1200px; margin: 0 auto; }
 .hero-frame {
@@ -368,6 +376,7 @@ a:hover { color: var(--accent-hover); }
 .viewer[open] {
   --side: 76px;  /* room for an arrow on each side */
   --space: 24px; /* gap between the painting and the arrows */
+  --reserve: 150px; /* height kept free for the X and the title */
   display: grid;
   grid-template-columns: var(--side) auto var(--side);
   justify-content: center;
@@ -379,8 +388,8 @@ a:hover { color: var(--accent-hover); }
   grid-column: 2;
   grid-row: 2;
   max-width: calc(100vw - 2 * var(--side));
-  max-height: calc(100vh - 150px);
-  max-height: calc(100dvh - 150px);
+  max-height: calc(100vh - var(--reserve));
+  max-height: calc(100dvh - var(--reserve));
   width: auto;
   height: auto;
   object-fit: contain;
@@ -414,9 +423,18 @@ a:hover { color: var(--accent-hover); }
 .viewer-prev { grid-column: 1; justify-self: end; margin-right: var(--space); }
 .viewer-next { grid-column: 3; justify-self: start; margin-left: var(--space); }
 @media (max-width: 640px) {
-  .viewer[open] { --side: 38px; --space: 14px; }
-  .viewer-close { margin-right: 0; }
-  .viewer-arrow { font-size: 36px; padding: 4px; }
+  /* On a phone the painting fills the width, and the arrows sit below it on either side of the title */
+  .viewer[open] { --side: 0px; grid-template-columns: 56px minmax(0, 1fr) 56px; }
+  .viewer-figure img { grid-column: 1 / -1; justify-self: center; }
+  .viewer-caption { grid-column: 2; align-self: center; margin-top: 8px; }
+  .viewer-close { margin-right: 4px; min-width: 48px; min-height: 48px; }
+  .viewer-arrow { grid-row: 3; align-self: start; justify-self: center; margin: 4px 0 0; font-size: 40px; padding: 0; width: 48px; height: 48px; }
+}
+/* Phone held sideways: the X moves to the corner of the screen so the painting can be taller */
+@media (max-height: 480px) and (min-width: 641px) {
+  .viewer[open] { --reserve: 72px; }
+  .viewer-close { grid-area: auto; position: absolute; top: 4px; right: 8px; margin: 0; }
+  .viewer-caption { margin-top: 10px; }
 }
 
 /* ---- Phones ---- */
@@ -424,14 +442,16 @@ a:hover { color: var(--accent-hover); }
   .site-header { padding-block: 28px 12px; }
   .name { font-size: 26px; letter-spacing: 0.24em; margin-right: -0.24em; }
   .tagline { font-size: 12px; }
-  .nav { gap: 0 18px; margin-top: 10px; }
+  .nav { gap: 0 10px; margin-top: 10px; }
   .nav a { font-size: 12px; letter-spacing: 0.06em; padding-block: 12px; } /* taller tap area; the links sit on two lines */
-  .nav { position: relative; max-width: 280px; margin-inline: auto; } /* two links on each line */
+  .nav { position: relative; max-width: 300px; margin-inline: auto; } /* two links on each line */
+  .nav::before { content: ""; flex-basis: 100%; order: 1; } /* starts a new line before About and Contact */
+  .nav > a { order: 2; margin-inline: 6px; }
   .nav-group { position: static; } /* on a phone the open menu spans the full width under the links */
-  .nav-toggle { padding: 16px 10px; }
+  .nav-toggle { padding: 18px 13px; }
   .nav-menu { left: 0; right: 0; }
   /* Home slideshow: a square frame so wide and tall paintings both fill the phone screen */
   .hero-frame { height: auto; min-height: 0; aspect-ratio: 1 / 1; }
-  .contact-info a { display: inline-block; padding-block: 8px; }
+  .about-photo { max-width: none; }
   .section.page { padding-block: 24px 0; }
 }
